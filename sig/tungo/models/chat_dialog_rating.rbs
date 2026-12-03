@@ -5,8 +5,9 @@ module Tungo
     class ChatDialogRating < Tungo::Model
       def at: () -> String
       def comment: () -> String?
+      def reason: () -> String?
       def score: () -> Integer
-      def initialize: (?at: (String | Time), ?comment: String?, ?score: Integer, **untyped) -> void
+      def initialize: (?at: (String | Time), ?comment: String?, ?reason: String?, ?score: Integer, **untyped) -> void
       def self.from_wire: (Hash[String, untyped] | Hash[Symbol, untyped] data, ?api_response: Tungo::APIResponse?) -> Tungo::Models::ChatDialogRating
       def with: (**untyped) -> Tungo::Models::ChatDialogRating
     end

@@ -2,5 +2,5 @@
 
 module Tungo
   # The version of the gem; also sent in the User-Agent header.
-  VERSION = "2.0.0" # x-release-version
+  VERSION = "2.0.1" # x-release-version
 end

@@ -4,9 +4,10 @@ module Tungo
   module Models
     class ProposalParty < Tungo::Model
       def bin: () -> String?
+      def kind: () -> Tungo::Models::ProposalPartyKind::t?
       def name: () -> String
       def ref: () -> String
-      def initialize: (?bin: String, ?name: String, ?ref: String, **untyped) -> void
+      def initialize: (?bin: String, ?kind: Tungo::Models::ProposalPartyKind::input, ?name: String, ?ref: String, **untyped) -> void
       def self.from_wire: (Hash[String, untyped] | Hash[Symbol, untyped] data, ?api_response: Tungo::APIResponse?) -> Tungo::Models::ProposalParty
       def with: (**untyped) -> Tungo::Models::ProposalParty
     end

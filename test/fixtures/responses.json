@@ -1720,6 +1720,7 @@
    "rating": {
     "at": "2026-01-02T03:04:05Z",
     "comment": "text",
+    "reason": "text",
     "score": 7
    },
    "rating_prompt": true,
@@ -2249,6 +2250,23 @@
  "onec.get_status": {
   "result": {
    "connected": true,
+   "connector": {
+    "base_name": "text",
+    "hostname": "text",
+    "in_use": true,
+    "last_seen_at": "2026-01-02T03:04:05Z",
+    "name": "text",
+    "online": true
+   },
+   "extension_logins": [
+    {
+     "base_name": "text",
+     "last_seen_at": "2026-01-02T03:04:05Z",
+     "onec_user": "text",
+     "user_name": "text"
+    }
+   ],
+   "fallback_ready": true,
    "gateway": "odata",
    "last_check": {
     "capabilities": [
@@ -2597,6 +2615,7 @@
    ],
    "counterparty": {
     "bin": "text",
+    "kind": "counterparty",
     "name": "text",
     "ref": "text"
    },
@@ -2624,6 +2643,7 @@
     "date": "text",
     "document_title": "text",
     "entity_set": "text",
+    "identity_document": "text",
     "net": {
      "amount": 1.5,
      "amount_tiyn": 9007199254740993,
@@ -2635,6 +2655,14 @@
     },
     "payment_purpose": "text",
     "prices_include_vat": true,
+    "print_name": "text",
+    "row_parties": [
+     {
+      "name": "text",
+      "ref": "text",
+      "section": "text"
+     }
+    ],
     "total": {
      "amount": 1.5,
      "amount_tiyn": 9007199254740993,

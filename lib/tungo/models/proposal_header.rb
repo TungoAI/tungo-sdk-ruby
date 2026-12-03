@@ -40,6 +40,11 @@ module Tungo
       #   @return [String]
       required :entity_set, :string
 
+      # @!attribute [r] identity_document
+      #   «По документу» расходного кассового ордера: удостоверение личности получателя
+      #   @return [String, nil]
+      optional :identity_document, :string
+
       # @!attribute [r] net
       #   @return [Tungo::Models::Money]
       required :net, :Money
@@ -58,6 +63,18 @@ module Tungo
       #   нет
       #   @return [Boolean, nil]
       optional :prices_include_vat, :boolean
+
+      # @!attribute [r] print_name
+      #   «Выдать» расходного или «Принято от» приходного кассового ордера — имя, которое печатается в
+      #   ордере и по которому кассир выдаёт деньги
+      #   @return [String, nil]
+      optional :print_name, :string
+
+      # @!attribute [r] row_parties
+      #   Стороны из строк табличных частей (кроме товаров и услуг): подотчётники платёжки, поставщики
+      #   авансового отчёта
+      #   @return [Array<Tungo::Models::ProposalRowParty>, nil]
+      optional :row_parties, array_of(:ProposalRowParty)
 
       # @!attribute [r] total
       #   @return [Tungo::Models::Money]

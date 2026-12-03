@@ -16,6 +16,12 @@ module Tungo
       #   @return [String, nil]
       required :comment, :string, nullable: true
 
+      # @!attribute [r] reason
+      #   Что было не так — ключ причины из GET …/chat/rating-options (только у оценки 1–3); null — не
+      #   указано
+      #   @return [String, nil]
+      required :reason, :string, nullable: true
+
       # @!attribute [r] score
       #   Оценка разговора: от 1 (плохо) до 5 (отлично)
       #   @return [Integer]

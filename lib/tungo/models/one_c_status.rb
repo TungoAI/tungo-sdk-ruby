@@ -11,6 +11,26 @@ module Tungo
       #   @return [Boolean]
       required :connected, :boolean
 
+      # @!attribute [r] connector
+      #   Действующая программа Tungo Connector компании; null — не привязана. Только сессии кабинета,
+      #   по ключу API поля нет
+      #   @return [Tungo::Models::OneCStatusConnector, nil]
+      optional :connector, :OneCStatusConnector, nullable: true
+
+      # @!attribute [r] extension_logins
+      #   Только сессии кабинета, по ключу API поля нет. Действующие входы расширения Tungo в базе
+      #   подключения (свежие первыми): через программу — в той же базе, что за программой
+      #   (ИдентификаторИнформационнойБазы и метка места); ч…
+      #   @return [Array<Tungo::Models::OneCStatusExtensionLoginItem>, nil]
+      optional :extension_logins, array_of(:OneCStatusExtensionLoginItem)
+
+      # @!attribute [r] fallback_ready
+      #   Только сессии кабинета, по ключу API поля нет. Через программу: есть свежий вход расширения в
+      #   той же базе — пока программа не на связи, чат и одобрение того человека пойдут через
+      #   расширение. Иначе false
+      #   @return [Boolean, nil]
+      optional :fallback_ready, :boolean
+
       # @!attribute [r] gateway
       #   Как Tungo достаёт данные 1С: odata — живая 1С через интернет; connector — коробочная 1С в
       #   офисе через программу Tungo Connector; module — через расширение «Tungo в 1С», пока у человека

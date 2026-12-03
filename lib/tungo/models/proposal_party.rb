@@ -11,6 +11,12 @@ module Tungo
       #   @return [String, nil]
       optional :bin, :string
 
+      # @!attribute [r] kind
+      #   counterparty — контрагент; individual — физическое лицо (подотчётник, работник), имя тогда
+      #   «Физическое лицо не найдено в 1С», если его нет. Нет — своя организация
+      #   @return [String, nil]
+      optional :kind, :ProposalPartyKind
+
       # @!attribute [r] name
       #   Название для показа. Не нашёлся в 1С — «Контрагент не найден в 1С»
       #   @return [String]

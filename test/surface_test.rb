@@ -410,7 +410,7 @@ class SurfaceTest < TungoTestCase
   def test_chat_put_upload_part
     expected = sample("chat.put_upload_part")
     serve(expected, status: 200)
-    result = surface_client.chat.put_upload_part("id_1", "id_1")
+    result = surface_client.chat.put_upload_part("id_1", "id_1", "PK\x03\x04\x00\xFF\xFE\x80".b)
 
     assert_decoded expected, result
     assert_same expected.fetch("complete"), result.complete
@@ -420,6 +420,8 @@ class SurfaceTest < TungoTestCase
     assert_equal expected.fetch("upload_id"), result.upload_id
     assert_equal 200, result.api_response.status
     check "PUT", "/v1/companies/co_1/chat/uploads/id_1/parts/id_1", auth: true, idempotent: false
+    assert_equal "PK\x03\x04\x00\xFF\xFE\x80".b, server.requests.last.body.b
+    assert_equal "application/octet-stream", server.requests.last.headers["content-type"]
   end
 
   def test_chat_get
@@ -937,6 +939,9 @@ class SurfaceTest < TungoTestCase
 
     assert_decoded expected, result
     assert_same expected.fetch("connected"), result.connected
+    assert_instance_of Tungo::Models::OneCStatusConnector, result.connector
+    assert_equal expected.fetch("extension_logins").size, result.extension_logins.size
+    assert_same expected.fetch("fallback_ready"), result.fallback_ready
     assert_instance_of Tungo::Models::OneCStatusLastCheck, result.last_check
     assert_equal expected.fetch("updated_at"), result.updated_at
     assert_equal 200, result.api_response.status

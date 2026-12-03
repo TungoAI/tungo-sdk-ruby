@@ -338,14 +338,18 @@ module Tungo
       #
       # @param upload [String] id загрузки (upl_…)
       # @param n [String] Номер части с 0
+      # @param data [String] the bytes of the body (a binary String), sent as they are with Content-Type
+      #   application/octet-stream
       # @param company_id [String, nil] overrides the client's company
       # @param request_options [Tungo::RequestOptions, Hash, nil] per-request overrides
       # @return [Tungo::Models::ChatUploadPart]
-      def put_upload_part(upload, n, company_id: nil, request_options: nil)
+      def put_upload_part(upload, n, data, company_id: nil, request_options: nil)
         @client.request(
           method: :put,
           path: "/v1/companies/{co}/chat/uploads/{upload}/parts/{n}",
           path_params: { co: @client.resolve_company_id(company_id), upload: upload, n: n },
+          raw_body: data,
+          content_type: "application/octet-stream",
           model: :ChatUploadPart,
           options: request_options
         )

@@ -13,7 +13,7 @@ module Tungo
       def list_files_all: (?cursor: String, ?dialog_id: String, ?format: Tungo::Models::ListCompanyChatFilesFormat::input, ?limit: Integer, ?q: String, ?company_id: String?, ?request_options: Tungo::request_options?) -> Enumerator[Tungo::Models::ChatFileItem, void]
       def create_upload: (name: String, size: Integer, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::Models::ChatUpload
       def delete_upload: (String upload, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::APIResponse
-      def put_upload_part: (String upload, String n, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::Models::ChatUploadPart
+      def put_upload_part: (String upload, String n, String data, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::Models::ChatUploadPart
       def get: (String id, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::Models::ChatDialog
       def delete: (String id, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::Models::ChatDialogDeleted
       def answer: (String id, answers: Array[Tungo::input[Tungo::Models::ChatChoiceAnswer]], choice_id: String, ?company_id: String?, ?request_options: Tungo::request_options?) -> Tungo::Models::ChatTurnResult

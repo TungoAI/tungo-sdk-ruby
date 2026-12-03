@@ -12,7 +12,7 @@ module Tungo
       required :button, :string
 
       # @!attribute [r] screen
-      #   Адрес экрана формы в приложении Tungo (/reporting/form?form=…&period=…)
+      #   Адрес экрана формы в приложении Tungo (/c/co_…/reporting/form?form=…&period=…)
       #   @return [String]
       required :screen, :string
     end
